@@ -48,6 +48,31 @@ export function absoluteUrl(path = "/", site: SiteConfig = siteConfig) {
   return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+// SEO: arama sonucunda kesilmemesi için <title> ~65 karakteri aşmasın (ALCEIX).
+// Şablonla (" | Marka") birlikte uzun kalan başlıklarda marka eki atlanır; başlığın kendisi
+// de uzunsa ilk ayraçta (":" / "?" / " – ") ya da kelime sınırında kısaltılır.
+const TITLE_MAX = 65;
+const TITLE_STOPWORDS = new Set(['ve', 'ile', 'için', 'bir', 'da', 'de', 'ne', 'mi', 'veya', 'ya']);
+
+function shortenTitle(title: string): string {
+  const t = title.trim();
+  if (t.length <= TITLE_MAX) return t;
+  for (const sep of [': ', '? ', ' – ', ' - ', ' | ']) {
+    const i = t.indexOf(sep);
+    if (i >= 35 && i < TITLE_MAX) return t.slice(0, sep.startsWith('?') ? i + 1 : i).trim();
+  }
+  const words = t.slice(0, 61).split(/\s+/);
+  if (t.charAt(61) !== ' ' && t.length > 61) words.pop();
+  while (words.length > 3 && TITLE_STOPWORDS.has(words[words.length - 1].toLocaleLowerCase('tr-TR'))) words.pop();
+  return words.join(' ').replace(/[,:;–-]+$/, '').trim();
+}
+
+function fitTitle(title: string, site: SiteConfig): Metadata['title'] {
+  const suffixLength = (site.titleTemplate || '%s').replace('%s', '').length;
+  if (title.length + suffixLength <= TITLE_MAX) return title;
+  return { absolute: shortenTitle(title) };
+}
+
 export function createSeoMetadata({
   title,
   description,
@@ -73,7 +98,7 @@ export function createSeoMetadata({
 
   return {
     // İngilizce sayfalarda Türkçe başlık şablonu (" | YP Metropol Tercüme") eklenmesin
-    title: locale === 'en' ? { absolute: title } : title,
+    title: locale === 'en' ? { absolute: title } : fitTitle(title, site),
     description,
     keywords: locale === 'en' ? [site.name, ...keywords] : [site.name, site.shortName, ...serviceKeywords, ...site.keywords, ...keywords],
     alternates: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { createSeoMetadata } from '@/lib/seo';
+import { createSeoMetadata, fitDescription } from '@/lib/seo';
 import { getRequestSiteConfig } from '@/lib/server-seo';
 import { getNewsBySlug, stripHtml } from '@/lib/news-server';
 
@@ -21,9 +21,12 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
   const [{ slug }, site] = await Promise.all([params, getRequestSiteConfig()]);
   const { haber } = await getNewsBySlug(slug);
   const title = haber?.title || titleFromSlug(slug);
-  const summary = haber ? (haber.subtitle || haber.description || stripHtml(haber.content)) : '';
+  const lead = haber ? (haber.subtitle || haber.description || '').trim() : '';
+  const body = haber?.content ? stripHtml(haber.content) : '';
+  // Alt başlık kısaysa (<90) yazı gövdesinin başıyla ~155 karaktere tamamlanır
+  const summary = lead.length >= 90 || !body ? lead || body : `${lead}${lead && !/[.!?]$/.test(lead) ? '.' : ''} ${body}`.trim();
   const description = summary
-    ? summary.slice(0, 155)
+    ? fitDescription(summary, 155)
     : `${site.name} blog: ${title}. Yeminli tercüme, noter onaylı tercüme ve resmi evrak süreçleri hakkında bilgi alın.`;
 
   return createSeoMetadata({

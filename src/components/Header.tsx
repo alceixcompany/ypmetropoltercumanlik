@@ -108,8 +108,9 @@ const Header = () => {
                 {t(item.label)}
               </Link>
             ))}
-            {megaMenus.map((menu) => {
+            {megaMenus.map((menu, menuIndex) => {
               const isOpen = openMenu === menu.key;
+              const alignRight = menuIndex === megaMenus.length - 1;
               return (
                 <div
                   key={menu.key}
@@ -136,10 +137,10 @@ const Header = () => {
                     </svg>
                   </Link>
                   <div
-                    className={`absolute left-1/2 top-full z-50 pt-3 transition-all duration-200 ${
+                    className={`absolute top-full z-50 pt-3 transition-all duration-200 ${alignRight ? 'right-0' : 'left-1/2'} ${
                       isOpen ? 'visible opacity-100' : 'pointer-events-none invisible opacity-0'
                     }`}
-                    style={{ transform: `translateX(-50%) translateY(${isOpen ? '0' : '-4px'})` }}
+                    style={{ transform: `${alignRight ? '' : 'translateX(-50%) '}translateY(${isOpen ? '0' : '-4px'})` }}
                   >
                     <div className="overflow-hidden rounded-[22px] border border-[rgba(195,149,58,0.18)] bg-white shadow-[0_28px_70px_rgba(95,89,108,0.18)]" style={{ width: menu.columns.length > 2 ? 760 : 560 }}>
                       <div className="flex items-center justify-between border-b border-[rgba(195,149,58,0.14)] bg-[var(--lale-cream)] px-6 py-4">

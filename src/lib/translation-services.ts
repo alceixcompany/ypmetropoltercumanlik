@@ -12,6 +12,7 @@ const officeImage = '/beyvip/about.png';
 
 export const translationServices: readonly TranslationService[] = [
   { slug: 'acil-tercume', title: 'Acil Tercüme', description: 'Zaman kritik belge ve metinler için öncelikli planlama ve hızlı teslim.', highlights: ['Öncelikli iş akışı', 'Net teslim süresi', 'Kalite kontrol'], image: globalImage },
+  { slug: 'isaret-dili-tercumesi', title: 'İşaret Dili Tercümesi', description: 'Noter, mahkeme, hastane ve etkinliklerde Türk İşaret Dili tercümanı; yerinde ve online görüntülü destek.', highlights: ['Noter ve resmî işlemler', 'Hastane ve mahkeme', 'Online görüntülü tercüme'], image: officeImage },
   { slug: 'ardil-tercume', title: 'Ardıl Tercüme', description: 'Toplantı, görüşme ve saha çalışmalarında profesyonel sözlü tercüman desteği.', highlights: ['İş görüşmeleri', 'Resmî işlemler', 'Yerinde destek'], image: officeImage },
   { slug: 'akademik-tercume', title: 'Akademik Tercüme', description: 'Makale, tez, bildiri ve araştırma metinlerinde alan terminolojisine uygun çeviri.', highlights: ['Makale ve tez', 'Akademik terminoloji', 'Redaksiyon'], image: documentImage },
   { slug: 'desifre', title: 'Deşifre', description: 'Ses ve video kayıtlarının düzenli, okunabilir ve zaman kodlu metne dönüştürülmesi.', highlights: ['Ses kayıtları', 'Video kayıtları', 'Zaman kodu'], image: officeImage },

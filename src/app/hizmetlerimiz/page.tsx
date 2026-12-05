@@ -25,7 +25,7 @@ export async function generateMetadata() {
 const serviceIcons = [FiGlobe, FiShield, FiFileText] as const;
 
 const getServiceImage = (slug: string) => {
-  if (['ardil-tercume', 'simultane-tercume', 'sozlu-tercume'].includes(slug)) {
+  if (['ardil-tercume', 'simultane-tercume', 'sozlu-tercume', 'isaret-dili-tercumesi'].includes(slug)) {
     return '/yp-metropol/home/interpreting-meeting-v2.webp';
   }
 

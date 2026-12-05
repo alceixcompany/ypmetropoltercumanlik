@@ -67,6 +67,32 @@ function shortenTitle(title: string): string {
   return words.join(' ').replace(/[,:;–-]+$/, '').trim();
 }
 
+// Meta açıklamayı ~160 karakterde cümle ya da kelime sınırında keser (görünen metne dokunmaz)
+export function fitDescription(text: string, max = 160): string {
+  const t = (text || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const sentenceEnd = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  if (sentenceEnd >= 100) return cut.slice(0, sentenceEnd + 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,:;–-]+$/, '').trim() + '…';
+}
+
+// İngilizce başlık: uzunsa önce " | YP Metropol Translation" eki, sonra ayraç/kelime sınırı
+function fitEnglishTitle(title: string): string {
+  const t = title.trim();
+  if (t.length <= TITLE_MAX) return t;
+  const pipe = t.lastIndexOf(' | ');
+  const base = pipe > 0 ? t.slice(0, pipe).trim() : t;
+  if (base.length <= TITLE_MAX) return base;
+  for (const sep of [' – ', ' - ', ': ', ' | ']) {
+    const i = base.indexOf(sep);
+    if (i >= 30 && i < TITLE_MAX) return base.slice(0, i).trim();
+  }
+  const words = base.slice(0, 61).split(/\s+/);
+  if (base.charAt(61) !== ' ') words.pop();
+  return words.join(' ').replace(/[,:;–&-]+$/, '').trim();
+}
+
 function fitTitle(title: string, site: SiteConfig): Metadata['title'] {
   const suffixLength = (site.titleTemplate || '%s').replace('%s', '').length;
   if (title.length + suffixLength <= TITLE_MAX) return title;
@@ -87,6 +113,8 @@ export function createSeoMetadata({
   locale = 'tr-TR',
 }: SeoMetadataOptions): Metadata {
   const url = absoluteUrl(path, site);
+  if (locale === 'en') title = fitEnglishTitle(title);
+  description = fitDescription(description);
   const imageUrl = absoluteUrl(image || site.defaultImage, site);
   const languages: Record<string, string> = { [locale]: url };
   for (const [lang, altPath] of Object.entries(alternateLanguages ?? {})) {

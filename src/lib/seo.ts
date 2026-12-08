@@ -77,6 +77,16 @@ export function fitDescription(text: string, max = 160): string {
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,:;–-]+$/, '').trim() + '…';
 }
 
+// SEO: Türkçe sayfalarda 120 karakterden kısa meta açıklamaları, sitede zaten yazan bilgilerle
+// (Mecidiyeköy ofisi, online belge gönderimi, hızlı teklif) ~155'e tamamlar; görünen metne dokunmaz (ALCEIX).
+const DESCRIPTION_SUFFIX = ' Mecidiyeköy ofisi, online belge gönderimi ve hızlı teklif.';
+function padShortDescription(text: string): string {
+  const t = (text || '').replace(/\s+/g, ' ').trim();
+  if (!t || t.length >= 120 || /teklif/i.test(t)) return t;
+  const base = /[.!?…]$/.test(t) ? t : `${t}.`;
+  return base.length + DESCRIPTION_SUFFIX.length <= 160 ? base + DESCRIPTION_SUFFIX : t;
+}
+
 // İngilizce başlık: uzunsa önce " | YP Metropol Translation" eki, sonra ayraç/kelime sınırı
 function fitEnglishTitle(title: string): string {
   const t = title.trim();
@@ -114,7 +124,7 @@ export function createSeoMetadata({
 }: SeoMetadataOptions): Metadata {
   const url = absoluteUrl(path, site);
   if (locale === 'en') title = fitEnglishTitle(title);
-  description = fitDescription(description);
+  description = fitDescription(locale === 'en' ? description : padShortDescription(description));
   const imageUrl = absoluteUrl(image || site.defaultImage, site);
   const languages: Record<string, string> = { [locale]: url };
   for (const [lang, altPath] of Object.entries(alternateLanguages ?? {})) {

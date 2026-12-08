@@ -16,7 +16,7 @@ const seoTitles: Record<string, string> = {
   'noter-onayli-tercume': 'Noter Onaylı Tercüme Mecidiyeköy – Online Belge, Hızlı Teklif',
   'yeminli-tercume': 'Yeminli Tercüme Bürosu Şişli Mecidiyeköy – 20+ Dil',
   'mecidiyekoy-tercume': 'Mecidiyeköy Tercüme Bürosu – Yeminli & Noter Onaylı Tercüme',
-  'sisli-tercume-burosu': 'Şişli Tercüme Bürosu – Yeminli ve Noter Onaylı Tercüme',
+  'sisli-tercume-burosu': 'Şişli Tercüme Bürosu – Şişli Yeminli ve Noter Onaylı Tercüme',
   'pasaport-tercumesi': 'Noter Onaylı Pasaport Tercümesi – Aynı Gün Teslim İmkânı',
   'apostil-onayi': 'Apostil Onayı Nasıl Alınır? Belge ve Tercüme Süreci',
   'ingilizce-tercume': 'İngilizce Yeminli Tercüme – Noter Onaylı, Hızlı Teslim',
@@ -82,7 +82,7 @@ export default async function LandingPage({ params }: Props) {
           name: page.title,
           description: page.description,
           url: absoluteUrl(path, site),
-          provider: { '@type': 'ProfessionalService', name: site.name, url: site.url },
+          provider: { '@type': 'ProfessionalService', '@id': `${site.url}/#business`, name: site.name, url: site.url },
           areaServed: site.areaServed,
         },
     {

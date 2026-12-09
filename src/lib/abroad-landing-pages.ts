@@ -159,6 +159,7 @@ const commonRelated = [
   { label: 'Noter onaylı tercüme', href: '/noter-onayli-tercume' },
   { label: 'Apostil onayı', href: '/apostil-onayi' },
   { label: 'Yeminli tercüme', href: '/yeminli-tercume' },
+  { label: 'Online tercüman (toplantı)', href: '/online-tercuman' },
 ];
 
 function countryFaqs(c: CountryConfig): readonly LandingFaq[] {
@@ -288,6 +289,14 @@ const hubPage: LandingPage = {
       bullets: ['Tapu satış ve devir işlemleri', 'Miras ve veraset işlemleri', 'Yurt dışındaki evlilik, doğum ve boşanmaların Türkiye’deki kayıtlara işlenmesi', 'Yabancı mahkeme kararlarının tanınması ve tenfizi', 'Diploma denklik başvuruları', 'Banka ve noter işlemleri'],
     },
     {
+      title: 'Online toplantılarda tercüman desteği',
+      paragraphs: [
+        'Belge tercümesinin yanında, yurt dışından katıldığınız online görüşme ve toplantılara da tercüman desteği sağlanır. Türkiye’deki bir avukat, şirket, emlak danışmanı veya aile üyesiyle yapacağınız görüşmede tercüman toplantıya çevrim içi olarak katılır.',
+        'Görüşmenin konusu, dili, süresi ve kullanılacak platform önceden paylaşıldığında uygun tercüman planlanır.',
+      ],
+      bullets: ['Zoom, Microsoft Teams, Google Meet gibi platformlar', 'İş görüşmesi ve şirket toplantıları', 'Avukat ve danışman görüşmeleri', 'Aile ve miras konularında görüşmeler'],
+    },
+    {
       title: 'Vekâletname ile işlem yapacaklar için',
       paragraphs: [
         'Türkiye’deki işlemleriniz için Türk konsolosluğunda Türkçe düzenlenen vekâletnameler genellikle tercüme gerektirmez.',
@@ -321,9 +330,69 @@ const hubPage: LandingPage = {
   related: [...countryLinks, ...commonRelated, { label: 'Yabancı evlilik işlemleri', href: '/yabanci-evlilik' }],
 };
 
-export const abroadLandingPages: readonly LandingPage[] = [hubPage, ...countries.map(createCountryPage)];
+const onlineInterpreterPage: LandingPage = {
+  slug: 'online-tercuman',
+  kind: 'service',
+  eyebrow: 'SÖZLÜ TERCÜME',
+  title: 'Online Tercüman',
+  description: 'Zoom, Microsoft Teams ve Google Meet toplantılarına online tercüman desteği. Yurt dışından veya farklı şehirlerden katılımcılarla görüşmeleriniz için.',
+  intro: 'YP Metropol Tercüme, online toplantı ve görüşmelerinize tercümanın çevrim içi katılımıyla sözlü tercüme desteği sağlar. Katılımcılar farklı ülkelerde olsa bile görüşme, konusuna ve diline hâkim bir tercümanla aynı oturumda yürütülür.',
+  image: '/yp-metropol/home/interpreting-meeting-v2.webp',
+  imageAlt: 'Online toplantıya katılan profesyonel tercüman',
+  highlights: ['Toplantıya çevrim içi katılan tercüman', '20’den fazla dilde sözlü tercüme', 'Konuya göre uzman tercüman eşleştirmesi', 'Yurt dışından katılımcılar için uygun'],
+  keywords: ['online tercüman', 'online toplantı tercümanı', 'zoom tercüman', 'online sözlü tercüme', 'uzaktan tercüman', 'online simultane tercüme'],
+  sections: [
+    {
+      title: 'Online tercüman nasıl çalışır?',
+      paragraphs: [
+        'Toplantı tarihi, saati, dili, konusu ve kullanılacak platform paylaşıldıktan sonra uygun tercüman planlanır. Tercüman toplantı bağlantısıyla oturuma katılır ve konuşmaları karşılıklı olarak aktarır.',
+        'Sunum, gündem veya teknik terim listesi gibi hazırlık dokümanlarının önceden iletilmesi, tercümanın konuya hazırlanmasını ve görüşmenin akıcı ilerlemesini sağlar.',
+      ],
+      bullets: ['Tarih, saat, dil ve konu bilgisini iletin', 'Platform ve toplantı bağlantısını paylaşın', 'Varsa hazırlık dokümanlarını gönderin', 'Tercüman toplantıya çevrim içi katılır'],
+    },
+    {
+      title: 'Hangi toplantılarda tercüman katılabilir?',
+      paragraphs: ['Online tercüman desteği, farklı dilleri konuşan tarafların bir araya geldiği bireysel ve kurumsal görüşmelerde kullanılır.'],
+      bullets: ['Şirket toplantıları ve iş görüşmeleri', 'Yurt dışındaki iş ortakları ve tedarikçilerle görüşmeler', 'Avukat, danışman ve emlak görüşmeleri', 'Eğitim, seminer ve webinarlar', 'Mülakat ve işe alım görüşmeleri', 'Aile ve miras konularında görüşmeler'],
+    },
+    {
+      title: 'Ardıl ve simultane seçenekleri',
+      paragraphs: [
+        'Az katılımlı görüşmelerde genellikle ardıl tercüme tercih edilir: konuşmacı kısa bölümler hâlinde konuşur, tercüman bu bölümleri aktarır.',
+        'Çok katılımlı toplantı ve etkinliklerde simultane tercüme ihtiyacı, kullanılan platformun dil kanalı desteği ve etkinlik yapısına göre birlikte değerlendirilir.',
+      ],
+    },
+    {
+      title: 'Kullanılan platformlar',
+      paragraphs: ['Zoom, Microsoft Teams, Google Meet gibi yaygın toplantı platformlarında tercüman desteği planlanabilir. Farklı bir platform kullanıyorsanız teklif aşamasında belirtmeniz yeterlidir.'],
+    },
+    {
+      title: 'Gizlilik ve hazırlık',
+      paragraphs: ['Toplantı içeriği ve paylaşılan dokümanlar yalnızca görevlendirilen tercümanla paylaşılır. Hassas görüşmelerde gizlilik beklentilerinizi önceden bildirmeniz önerilir.'],
+    },
+  ],
+  faqs: [
+    { question: 'Tercüman toplantıya nasıl katılır?', answer: 'Toplantı bağlantısını paylaştığınızda tercüman belirlenen saatte oturuma çevrim içi olarak katılır.' },
+    { question: 'Hangi dillerde online tercüman sağlanıyor?', answer: 'İngilizce, Almanca, Arapça, Rusça, Fransızca başta olmak üzere 20’den fazla dilde tercüman desteği planlanabilir. Dil çifti ve tarih belirtildiğinde uygunluk kontrol edilir.' },
+    { question: 'Yurt dışındayım, görüşmeye tercüman ekleyebilir miyim?', answer: 'Evet. Katılımcıların hangi ülkede olduğundan bağımsız olarak tercüman online toplantıya katılabilir; saat dilimini teklif aşamasında belirtmeniz yeterlidir.' },
+    { question: 'Ücret nasıl belirlenir?', answer: 'Ücret; dil çifti, toplantı süresi, konunun uzmanlık düzeyi ve ardıl ya da simultane ihtiyacına göre belirlenir. Bilgileri ilettiğinizde net teklif hazırlanır.' },
+    { question: 'Ne kadar önceden haber vermeliyim?', answer: 'Mümkün olduğunca erken bildirmeniz uygun tercümanın planlanmasını kolaylaştırır. Kısa süreli talepler için de uygunluk kontrol edilir.' },
+  ],
+  areaServed: 'worldwide',
+  related: [
+    hubLink,
+    { label: 'Sözlü tercüme', href: '/sozlu-tercume' },
+    { label: 'Ardıl tercüme', href: '/ardil-tercume' },
+    { label: 'Simultane tercüme', href: '/simultane-tercume' },
+    { label: 'Kurumsal tercüme', href: '/kurumsal-tercume' },
+    { label: 'Almanya’dan noter onaylı tercüme', href: '/almanya-noter-onayli-tercume' },
+  ],
+};
+
+export const abroadLandingPages: readonly LandingPage[] = [hubPage, onlineInterpreterPage, ...countries.map(createCountryPage)];
 
 export const abroadSeoTitles: Record<string, string> = {
   [ABROAD_HUB_SLUG]: 'Yurt Dışından Noter Onaylı Tercüme – Online, Türkiye’ye Gelmeden',
+  'online-tercuman': 'Online Tercüman – Zoom, Teams ve Online Toplantılara Tercüman',
   ...Object.fromEntries(countries.map((c) => [c.slug, '' + c.from + ' Noter Onaylı Türkçe Tercüme – Online'])),
 };

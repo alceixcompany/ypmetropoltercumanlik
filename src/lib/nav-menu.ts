@@ -50,6 +50,7 @@ const serviceMenu: MegaMenu = {
         l('sozlu-tercume', 'Sözlü Tercüme'),
         l('ardil-tercume', 'Ardıl Tercüme'),
         l('simultane-tercume', 'Simultane Tercüme'),
+        l('online-tercuman', 'Online Tercüman'),
         l('isaret-dili-tercumesi', 'İşaret Dili Tercümesi'),
         l('acil-tercume', 'Acil Tercüme'),
         l('kurumsal-tercume', 'Kurumsal Tercüme'),

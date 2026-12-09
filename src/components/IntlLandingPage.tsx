@@ -65,7 +65,7 @@ export default async function IntlLandingPage({ locale, slug }: { locale: IntlLo
   const others = intlPagesFor(locale).filter((p) => p.slug !== page.slug);
 
   return (
-    <main lang={locale} className="page-flow min-h-screen">
+    <main lang={locale} data-no-translate className="page-flow min-h-screen">
       <HtmlLang lang={locale} />
       <JsonLd data={jsonLd} />
       <PageHero eyebrow={page.eyebrow} title={page.title} description={page.description} image={page.image} imageAlt={page.title} />

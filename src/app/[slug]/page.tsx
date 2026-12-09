@@ -9,6 +9,7 @@ import { absoluteUrl, breadcrumbJsonLd, createSeoMetadata } from '@/lib/seo';
 import { getRequestSiteConfig } from '@/lib/server-seo';
 import { alternatesForTrPath } from '@/lib/intl-pages';
 import { intentSeoTitles } from '@/lib/intent-landing-pages';
+import { extraRelatedLinks } from '@/lib/related-links';
 import { abroadSeoTitles } from '@/lib/abroad-landing-pages';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -57,6 +58,7 @@ export default async function LandingPage({ params }: Props) {
   const { slug } = await params;
   const page = getLandingPage(slug);
   if (!page) notFound();
+  const related = page.related ?? extraRelatedLinks[page.slug];
 
   const site = await getRequestSiteConfig();
   const path = `/${page.slug}`;
@@ -173,13 +175,13 @@ export default async function LandingPage({ params }: Props) {
         </div>
       </section>
 
-      {page.related && page.related.length > 0 && (
+      {related && related.length > 0 && (
         <section className="lale-light-section pb-16 sm:pb-20">
           <div className="relative mx-auto max-w-6xl px-5 sm:px-7 lg:px-10">
             <div className="lale-kicker">İLGİLİ SAYFALAR</div>
             <h2 className="mt-6 font-serif text-2xl text-[var(--dream-dark)] sm:text-3xl">Bunlar da işinize yarayabilir</h2>
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {page.related.map((link) => (
+              {related.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}

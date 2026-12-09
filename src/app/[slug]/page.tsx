@@ -7,7 +7,8 @@ import PageHero from '@/components/PageHero';
 import { getLandingPage, landingPages } from '@/lib/landing-pages';
 import { absoluteUrl, breadcrumbJsonLd, createSeoMetadata } from '@/lib/seo';
 import { getRequestSiteConfig } from '@/lib/server-seo';
-import { englishAlternateForTrPath } from '@/lib/en-pages';
+import { alternatesForTrPath } from '@/lib/intl-pages';
+import { intentSeoTitles } from '@/lib/intent-landing-pages';
 import { abroadSeoTitles } from '@/lib/abroad-landing-pages';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props) {
   if (!page) return {};
 
   return createSeoMetadata({
-    title: seoTitles[page.slug] ?? abroadSeoTitles[page.slug] ?? page.title,
+    title: seoTitles[page.slug] ?? abroadSeoTitles[page.slug] ?? intentSeoTitles[page.slug] ?? page.title,
     description: page.description,
     path: `/${page.slug}`,
     image: page.image,
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: Props) {
     type: page.kind === 'guide' ? 'article' : 'website',
     publishedTime: page.publishedAt,
     site,
-    alternateLanguages: englishAlternateForTrPath[`/${page.slug}`] ? { en: englishAlternateForTrPath[`/${page.slug}`] } : undefined,
+    alternateLanguages: alternatesForTrPath(`/${page.slug}`),
   });
 }
 

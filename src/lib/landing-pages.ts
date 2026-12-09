@@ -1,4 +1,5 @@
 import { requestedLandingPages } from '@/lib/requested-landing-pages';
+import { abroadLandingPages } from '@/lib/abroad-landing-pages';
 
 export type LandingSection = {
   title: string;
@@ -25,6 +26,10 @@ export type LandingPage = {
   faqs: readonly LandingFaq[];
   keywords: readonly string[];
   publishedAt?: string;
+  /** Schema areaServed: ISO ülke kodu veya 'worldwide' */
+  areaServed?: string;
+  /** Sayfa altında gösterilen ilgili sayfa bağlantıları */
+  related?: readonly { label: string; href: string }[];
 };
 
 const standardLanguageFaqs = (language: string): readonly LandingFaq[] => [
@@ -308,6 +313,7 @@ export const landingPages: readonly LandingPage[] = [
     ],
   },
   ...requestedLandingPages,
+  ...abroadLandingPages,
 ];
 
 export function getLandingPage(slug: string) {

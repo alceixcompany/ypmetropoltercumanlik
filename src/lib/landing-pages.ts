@@ -1,6 +1,7 @@
 import { requestedLandingPages } from '@/lib/requested-landing-pages';
 import { abroadLandingPages } from '@/lib/abroad-landing-pages';
 import { intentLandingPages } from '@/lib/intent-landing-pages';
+import { applyPageExtras } from '@/lib/page-extras';
 
 export type LandingSection = {
   title: string;
@@ -92,7 +93,7 @@ const languageSections = (
   },
 ];
 
-export const landingPages: readonly LandingPage[] = [
+const baseLandingPages: readonly LandingPage[] = [
   {
     slug: 'noter-onayli-tercume-surecinde-izlenmesi-gereken-5-adim',
     kind: 'guide',
@@ -317,6 +318,9 @@ export const landingPages: readonly LandingPage[] = [
   ...abroadLandingPages,
   ...intentLandingPages,
 ];
+
+// Şablon sayfalara sayfaya özgü içerik ve iç linkler (Search Console 'dizine eklenmedi' düzeltmesi)
+export const landingPages: readonly LandingPage[] = baseLandingPages.map(applyPageExtras);
 
 export function getLandingPage(slug: string) {
   return landingPages.find((page) => page.slug === slug);

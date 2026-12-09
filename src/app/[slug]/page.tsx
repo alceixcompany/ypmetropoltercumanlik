@@ -8,6 +8,7 @@ import { getLandingPage, landingPages } from '@/lib/landing-pages';
 import { absoluteUrl, breadcrumbJsonLd, createSeoMetadata } from '@/lib/seo';
 import { getRequestSiteConfig } from '@/lib/server-seo';
 import { englishAlternateForTrPath } from '@/lib/en-pages';
+import { abroadSeoTitles } from '@/lib/abroad-landing-pages';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: Props) {
   if (!page) return {};
 
   return createSeoMetadata({
-    title: seoTitles[page.slug] ?? page.title,
+    title: seoTitles[page.slug] ?? abroadSeoTitles[page.slug] ?? page.title,
     description: page.description,
     path: `/${page.slug}`,
     image: page.image,
@@ -83,7 +84,11 @@ export default async function LandingPage({ params }: Props) {
           description: page.description,
           url: absoluteUrl(path, site),
           provider: { '@type': 'ProfessionalService', '@id': `${site.url}/#business`, name: site.name, url: site.url },
-          areaServed: site.areaServed,
+          areaServed: page.areaServed
+            ? page.areaServed === 'worldwide'
+              ? { '@type': 'Place', name: 'Worldwide' }
+              : [{ '@type': 'Country', name: page.areaServed }, { '@type': 'Country', name: 'TR' }]
+            : site.areaServed,
         },
     {
       '@context': 'https://schema.org',
@@ -166,6 +171,27 @@ export default async function LandingPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {page.related && page.related.length > 0 && (
+        <section className="lale-light-section pb-16 sm:pb-20">
+          <div className="relative mx-auto max-w-6xl px-5 sm:px-7 lg:px-10">
+            <div className="lale-kicker">İLGİLİ SAYFALAR</div>
+            <h2 className="mt-6 font-serif text-2xl text-[var(--dream-dark)] sm:text-3xl">Bunlar da işinize yarayabilir</h2>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {page.related.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="flex items-center justify-between gap-3 rounded-[16px] border border-[rgba(195,149,58,0.18)] bg-white/88 px-5 py-4 text-sm font-medium text-[var(--dream-dark)] transition-colors hover:border-[rgba(195,149,58,0.5)] hover:text-[var(--lale-gold)]"
+                >
+                  <span>{link.label}</span>
+                  <FiArrowRight className="h-4 w-4 shrink-0" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="lale-light-section pb-20 sm:pb-24">
         <div className="relative mx-auto max-w-4xl px-5 sm:px-7 lg:px-10">

@@ -61,7 +61,7 @@ export default async function EnglishLandingPage({ params }: Props) {
   const others = englishPages.filter((p) => p.slug !== page.slug);
 
   return (
-    <main lang="en" className="page-flow min-h-screen">
+    <main lang="en" data-no-translate className="page-flow min-h-screen">
       <HtmlLang lang="en" />
       <JsonLd data={jsonLd} />
       <PageHero eyebrow={page.eyebrow} title={page.title} description={page.description} image={page.image} imageAlt={page.title} />

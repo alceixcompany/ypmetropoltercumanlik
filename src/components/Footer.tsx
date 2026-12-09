@@ -20,6 +20,7 @@ const footerServices = [
   { label: 'Pasaport Tercümesi', href: '/pasaport-tercumesi' },
   { label: 'Yeminli Tercüme', href: '/yeminli-tercume' },
   { label: 'Noter Onaylı Tercüme', href: '/noter-onayli-tercume' },
+  { label: 'Yurt Dışından Noter Onaylı Tercüme', href: '/yurt-disindan-noter-onayli-tercume' },
   { label: 'Diploma Tercümesi', href: '/diploma-transkript-tercumesi' },
   { label: 'Vize Evrakları', href: '/vize-evraklari-tercumesi' },
   { label: 'Hukuki Tercüme', href: '/hukuki-tercume' },

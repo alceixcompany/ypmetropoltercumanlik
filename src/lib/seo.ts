@@ -40,7 +40,7 @@ type SeoMetadataOptions = {
   /** Bu sayfanın diğer dillerdeki karşılıkları (hreflang), ör. { en: '/en/sworn-translator-istanbul' } */
   alternateLanguages?: Record<string, string>;
   /** Sayfanın kendi dili (varsayılan tr-TR) */
-  locale?: 'tr-TR' | 'en';
+  locale?: 'tr-TR' | 'en' | 'de' | 'ru';
 };
 
 export function absoluteUrl(path = "/", site: SiteConfig = siteConfig) {
@@ -123,8 +123,8 @@ export function createSeoMetadata({
   locale = 'tr-TR',
 }: SeoMetadataOptions): Metadata {
   const url = absoluteUrl(path, site);
-  if (locale === 'en') title = fitEnglishTitle(title);
-  description = fitDescription(locale === 'en' ? description : padShortDescription(description));
+  if (locale !== 'tr-TR') title = fitEnglishTitle(title);
+  description = fitDescription(locale !== 'tr-TR' ? description : padShortDescription(description));
   const imageUrl = absoluteUrl(image || site.defaultImage, site);
   const languages: Record<string, string> = { [locale]: url };
   for (const [lang, altPath] of Object.entries(alternateLanguages ?? {})) {
@@ -136,9 +136,9 @@ export function createSeoMetadata({
 
   return {
     // İngilizce sayfalarda Türkçe başlık şablonu (" | YP Metropol Tercüme") eklenmesin
-    title: locale === 'en' ? { absolute: title } : fitTitle(title, site),
+    title: locale !== 'tr-TR' ? { absolute: title } : fitTitle(title, site),
     description,
-    keywords: locale === 'en' ? [site.name, ...keywords] : [site.name, site.shortName, ...serviceKeywords, ...site.keywords, ...keywords],
+    keywords: locale !== 'tr-TR' ? [site.name, ...keywords] : [site.name, site.shortName, ...serviceKeywords, ...site.keywords, ...keywords],
     alternates: {
       canonical: url,
       languages,
@@ -148,7 +148,7 @@ export function createSeoMetadata({
       description,
       url,
       siteName: site.name,
-      locale: locale === 'en' ? 'en_US' : site.locale,
+      locale: locale === 'tr-TR' ? site.locale : ({ en: 'en_US', de: 'de_DE', ru: 'ru_RU' } as Record<string, string>)[locale],
       type,
       images: [
         {

@@ -9,6 +9,7 @@ import { serviceAreas } from '@/lib/service-areas'
 import { landingPages } from '@/lib/landing-pages'
 import { areaHref, languageHref, serviceHref } from '@/lib/site-links'
 import { englishPages } from '@/lib/en-pages'
+import { intlPages } from '@/lib/intl-pages'
 
 export type SitemapEntry = MetadataRoute.Sitemap[number]
 
@@ -133,6 +134,12 @@ export function getEnglishEntries(site: SiteConfig = siteConfig): MetadataRoute.
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+    })),
+    ...intlPages.map((page) => ({
+      url: absoluteSitemapUrl('/' + page.locale + '/' + page.slug, site),
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     })),
   ]
 }

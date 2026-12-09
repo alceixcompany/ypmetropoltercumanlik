@@ -1,5 +1,6 @@
 import { requestedLandingPages } from '@/lib/requested-landing-pages';
 import { abroadLandingPages } from '@/lib/abroad-landing-pages';
+import { intentLandingPages } from '@/lib/intent-landing-pages';
 
 export type LandingSection = {
   title: string;
@@ -314,6 +315,7 @@ export const landingPages: readonly LandingPage[] = [
   },
   ...requestedLandingPages,
   ...abroadLandingPages,
+  ...intentLandingPages,
 ];
 
 export function getLandingPage(slug: string) {

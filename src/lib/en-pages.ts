@@ -4,6 +4,8 @@
  * to its Turkish counterpart (trPath).
  */
 
+import { englishExtraPages } from '@/lib/en-extra-pages';
+
 export type EnglishSection = { title: string; paragraphs: readonly string[]; bullets?: readonly string[] };
 export type EnglishFaq = { question: string; answer: string };
 
@@ -231,6 +233,7 @@ export const englishPages: readonly EnglishPage[] = [
       contactFaq,
     ],
   },
+  ...englishExtraPages,
 ];
 
 export function getEnglishPage(slug: string) {

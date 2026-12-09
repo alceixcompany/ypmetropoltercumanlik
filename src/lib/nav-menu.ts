@@ -26,6 +26,7 @@ const serviceMenu: MegaMenu = {
         l('noter-onayli-tercume', 'Noter Onaylı Tercüme'),
         l('apostil-onayi', 'Apostil Onayı'),
         l('yurt-disindan-noter-onayli-tercume', 'Yurt Dışından Noter Onaylı'),
+        l('tapu-tercumani', 'Tapu Tercümanı'),
         l('pasaport-tercumesi', 'Pasaport Tercümesi'),
         l('diploma-transkript-tercumesi', 'Diploma ve Transkript'),
         l('vize-evraklari-tercumesi', 'Vize Evrakları Tercümesi'),

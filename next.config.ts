@@ -75,7 +75,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: 'Content-Security-Policy',
-            value: "frame-src 'self' https://www.google.com https://maps.google.com https://*.google.com;",
+            value: "frame-src 'self' https://www.google.com https://maps.google.com https://*.google.com https://www.googletagmanager.com;",
           },
         ],
       },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { DM_Sans, Marcellus, Dancing_Script } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -8,6 +9,8 @@ import ReduxProvider from "@/components/ReduxProvider";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { absoluteUrl, serviceKeywords } from "@/lib/seo";
 import { getRequestSiteConfig } from "@/lib/server-seo";
+
+const GTM_ID = "GTM-MR29BZM3";
 
 const dmSans = DM_Sans({ 
   subsets: ["latin", "latin-ext"],
@@ -116,6 +119,17 @@ export default function RootLayout({
   return (
     <html lang="tr">
       <body className={`${dmSans.variable} ${marcellus.variable} ${dancingScript.variable} font-sans`}>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
         <ReduxProvider>
           <LanguageProvider>
             <RootLayoutContent>{children}</RootLayoutContent>

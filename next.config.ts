@@ -18,10 +18,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     const r = (source: string, destination: string) => ({ source, destination, permanent: true });
     return [
-      // Aynı siteyi gösteren ek domainler → ana domain (kopya içerik önlenir)
+      // Vercel önizleme adresi → ana domain. Anahtar kelime domainleri artık kendi sitelerini gösterir (src/proxy.ts).
       {
         source: '/:path*',
-        has: [{ type: 'host' as const, value: '(?:www\\.)?(?:tercumeofisi\\.net\\.tr|konsoloslukonaylari\\.com|noteronaylitercume\\.net|yeminlitercume\\.net\\.tr|apostilislemleri\\.net|ypmetropoltercumanlik\\.vercel\\.app)' }],
+        has: [{ type: 'host' as const, value: 'ypmetropoltercumanlik\\.vercel\\.app' }],
         destination: 'https://ypmetropoltercume.com/:path*',
         permanent: true,
       },

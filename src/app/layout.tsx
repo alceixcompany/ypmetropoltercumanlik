@@ -9,6 +9,13 @@ import ReduxProvider from "@/components/ReduxProvider";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { absoluteUrl, serviceKeywords } from "@/lib/seo";
 import { getRequestSiteConfig } from "@/lib/server-seo";
+import { headers } from "next/headers";
+import { kwSiteForHost } from "@/lib/kw/sites";
+
+async function requestKwSite() {
+  const h = await headers();
+  return kwSiteForHost(h.get("x-forwarded-host") || h.get("host"));
+}
 
 const GTM_ID = "GTM-MR29BZM3";
 
@@ -29,6 +36,11 @@ const dancingScript = Dancing_Script({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
+  const kw = await requestKwSite();
+  if (kw) {
+    // Keyword sites set their own title/canonical/OG in /kw/[site] pages.
+    return { metadataBase: new URL(`https://${kw.host}`), formatDetection: { telephone: true, address: true, email: true } };
+  }
   const activeSite = await getRequestSiteConfig();
 
   return {
@@ -111,11 +123,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const kw = await requestKwSite();
   return (
     <html lang="tr">
       <body className={`${dmSans.variable} ${marcellus.variable} ${dancingScript.variable} font-sans`}>
@@ -130,11 +143,15 @@ export default function RootLayout({
         <Script id="gtm" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
         </Script>
-        <ReduxProvider>
-          <LanguageProvider>
-            <RootLayoutContent>{children}</RootLayoutContent>
-          </LanguageProvider>
-        </ReduxProvider>
+        {kw ? (
+          children
+        ) : (
+          <ReduxProvider>
+            <LanguageProvider>
+              <RootLayoutContent>{children}</RootLayoutContent>
+            </LanguageProvider>
+          </ReduxProvider>
+        )}
       </body>
     </html>
   );

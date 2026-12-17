@@ -6,6 +6,7 @@ import { FiArrowRight } from 'react-icons/fi';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useLanguage } from '@/components/LanguageProvider';
+import { createNewsSlug } from '@/lib/news-slug';
 
 interface Haber {
   id: string;
@@ -23,20 +24,7 @@ interface Haber {
   updatedAt: string;
 }
 
-const createSlug = (title: string): string => {
-  return title
-    .toLowerCase()
-    .replace(/ğ/g, 'g')
-    .replace(/ü/g, 'u')
-    .replace(/ş/g, 's')
-    .replace(/ı/g, 'i')
-    .replace(/ö/g, 'o')
-    .replace(/ç/g, 'c')
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .trim();
-};
+const createSlug = (title: string): string => createNewsSlug(title);
 
 const News = () => {
   const { t } = useLanguage();

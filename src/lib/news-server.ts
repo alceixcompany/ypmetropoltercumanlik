@@ -2,21 +2,9 @@ import { cache } from 'react';
 import { collection, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { Haber } from '@/app/haberler/[slug]/NewsDetailClient';
+import { createNewsSlug, legacyNewsSlug } from '@/lib/news-slug';
+export { createNewsSlug };
 
-export function createNewsSlug(title: string): string {
-  return title
-    .toLowerCase()
-    .replace(/ğ/g, 'g')
-    .replace(/ü/g, 'u')
-    .replace(/ş/g, 's')
-    .replace(/ı/g, 'i')
-    .replace(/ö/g, 'o')
-    .replace(/ç/g, 'c')
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .trim();
-}
 
 function toIso(value: unknown): string {
   if (!value) return '';
@@ -61,7 +49,12 @@ export async function getNewsBySlug(slug: string) {
   // Eski/özel slug alanıyla gelen istekleri başlıktan üretilen asıl adrese yönlendirmek için eşleştir
   const alt = primary
     ? null
-    : all.find((h) => h.isActive && Boolean(h.title) && (h as Haber & { slug?: string }).slug === slug) ?? null;
+    : all.find(
+        (h) =>
+          h.isActive &&
+          Boolean(h.title) &&
+          ((h as Haber & { slug?: string }).slug === slug || legacyNewsSlug(h.title) === slug),
+      ) ?? null;
   const haber = primary ?? alt;
   const canonicalSlug = alt ? createNewsSlug(alt.title) : slug;
   const related = haber

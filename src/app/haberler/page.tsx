@@ -42,7 +42,12 @@ export default async function NewsPage() {
   return (
     <>
       {posts.length > 0 && <JsonLd data={jsonLd} />}
-      <NewsListClient />
+      <NewsListClient
+        initialNews={all
+          .filter((h) => h.isActive)
+          .sort((a, b) => (a.order || 0) - (b.order || 0))
+          .map((h) => ({ ...h, content: '' }))}
+      />
     </>
   );
 }

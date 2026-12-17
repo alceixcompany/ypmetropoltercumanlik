@@ -6,8 +6,9 @@ import { db } from '@/lib/firebase';
 import { collection, getDocs, addDoc } from 'firebase/firestore';
 import { FiArrowRight, FiCalendar, FiMail } from 'react-icons/fi';
 import { motion } from 'framer-motion';
+import { createNewsSlug } from '@/lib/news-slug';
 
-interface Haber {
+export interface Haber {
   id: string;
   slug?: string;
   title: string;
@@ -23,26 +24,14 @@ interface Haber {
   updatedAt: string;
 }
 
-const NewsPage = () => {
-  const [haberler, setHaberler] = useState<Haber[]>([]);
-  const [loading, setLoading] = useState(true);
+// SEO: sunucudan gelen liste varsa doğrudan gösterilir; başlık (H1) ve yazı linkleri ilk HTML'de olur (ALCEIX)
+const NewsPage = ({ initialNews = [] }: { initialNews?: Haber[] }) => {
+  const [haberler, setHaberler] = useState<Haber[]>(initialNews);
+  const [loading, setLoading] = useState(initialNews.length === 0);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 8;
 
-  const createSlug = (title: string): string => {
-    return title
-      .toLowerCase()
-      .replace(/ğ/g, 'g')
-      .replace(/ü/g, 'u')
-      .replace(/ş/g, 's')
-      .replace(/ı/g, 'i')
-      .replace(/ö/g, 'o')
-      .replace(/ç/g, 'c')
-      .replace(/[^a-z0-9\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-')
-      .trim();
-  };
+  const createSlug = (title: string): string => createNewsSlug(title);
   
   const [email, setEmail] = useState('');
   const [isSubscribing, setIsSubscribing] = useState(false);
@@ -64,8 +53,8 @@ const NewsPage = () => {
         setLoading(false);
       }
     };
-    fetchData();
-  }, []);
+    if (initialNews.length === 0) fetchData();
+  }, [initialNews.length]);
 
   const totalPages = Math.ceil(haberler.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;

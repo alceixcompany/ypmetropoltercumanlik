@@ -7,6 +7,7 @@ import { db } from '@/lib/firebase';
 import { collection, getDocs } from 'firebase/firestore';
 import PageHero from '@/components/PageHero';
 import { siteConfig } from '@/lib/seo';
+import { createNewsSlug } from '@/lib/news-slug';
 
 export interface Haber {
   id: string;
@@ -35,20 +36,7 @@ const HaberDetay = ({ initialHaber = null, initialRelated = [] }: Props) => {
   const [loading, setLoading] = useState(!initialHaber);
   
   // Slug oluşturma fonksiyonu
-  const createSlug = (title: string): string => {
-    return title
-      .toLowerCase()
-      .replace(/ğ/g, 'g')
-      .replace(/ü/g, 'u')
-      .replace(/ş/g, 's')
-      .replace(/ı/g, 'i')
-      .replace(/ö/g, 'o')
-      .replace(/ç/g, 'c')
-      .replace(/[^a-z0-9\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-')
-      .trim();
-  };
+  const createSlug = (title: string): string => createNewsSlug(title);
 
   useEffect(() => {
     const fetchHaber = async () => {

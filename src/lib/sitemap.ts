@@ -10,6 +10,7 @@ import { landingPages } from '@/lib/landing-pages'
 import { areaHref, languageHref, serviceHref } from '@/lib/site-links'
 import { englishPages } from '@/lib/en-pages'
 import { intlPages } from '@/lib/intl-pages'
+import { createNewsSlug } from '@/lib/news-slug';
 
 export type SitemapEntry = MetadataRoute.Sitemap[number]
 
@@ -24,18 +25,7 @@ function toDate(value: unknown): Date {
 }
 
 function createSlug(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/ğ/g, 'g')
-    .replace(/ü/g, 'u')
-    .replace(/ş/g, 's')
-    .replace(/ı/g, 'i')
-    .replace(/ö/g, 'o')
-    .replace(/ç/g, 'c')
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .trim()
+  return createNewsSlug(value)
 }
 
 function absoluteSitemapUrl(path: string, site: SiteConfig = siteConfig) {

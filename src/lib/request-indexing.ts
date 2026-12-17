@@ -1,21 +1,11 @@
+import { createNewsSlug } from "@/lib/news-slug";
 // Tarayıcı (admin paneli) tarafı yardımcı: /api/indexing'e bildirim gönderir.
 // Hata olsa bile kayıt işlemini bozmaz; sonucu konsola yazar.
 
 export type IndexingType = "URL_UPDATED" | "URL_DELETED";
 
 export function createSlug(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/ğ/g, "g")
-    .replace(/ü/g, "u")
-    .replace(/ş/g, "s")
-    .replace(/ı/g, "i")
-    .replace(/ö/g, "o")
-    .replace(/ç/g, "c")
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-    .trim();
+  return createNewsSlug(value);
 }
 
 /** Sayfa yolunu (/haberler/abc) mevcut domainle tam URL'ye çevirir. */

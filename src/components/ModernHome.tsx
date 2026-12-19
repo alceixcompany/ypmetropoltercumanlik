@@ -18,6 +18,7 @@ import {
 import News from '@/components/News';
 import CorporateReferences from '@/components/CorporateReferences';
 import { siteConfig } from '@/lib/seo';
+import { homeFaqs } from '@/lib/home-faqs';
 
 const services = [
   {
@@ -90,12 +91,7 @@ const processSteps = [
   { step: '04', title: 'Planlı teslim', text: 'Çalışmanız kararlaştırılan formatta ve teslim kanalında size ulaştırılsın.' },
 ] as const;
 
-const faqs = [
-  ['Tercüme fiyatı nasıl belirlenir?', 'Ücret; kaynak ve hedef dil, belge uzunluğu, uzmanlık alanı, teslim süresi ve noter/apostil ihtiyacına göre belirlenir. Belgeyi ilettiğinizde net teklif paylaşılır.'],
-  ['Belgeyi online gönderebilir miyim?', 'Evet. Belgenizin okunaklı fotoğrafını veya PDF dosyasını WhatsApp ve e-posta üzerinden ileterek süreci ofise gelmeden başlatabilirsiniz.'],
-  ['Yeminli tercüme ile noter onayı aynı şey mi?', 'Hayır. Yeminli tercüme, yeminli tercümanın imza ve kaşesini taşır. Noter onayı ise tercümanın imzasının noter tarafından tasdik edilmesidir.'],
-  ['Acil tercüme hizmetiniz var mı?', 'Belgenin dili, uzunluğu ve mevcut iş planına göre acil teslim seçeneği sunulabilir. Kesin süre belge incelendikten sonra paylaşılır.'],
-] as const;
+const faqs = homeFaqs;
 
 const reveal = {
   initial: { opacity: 0, y: 26 },

@@ -1,6 +1,7 @@
 import { requestedLandingPages } from '@/lib/requested-landing-pages';
 import { abroadLandingPages } from '@/lib/abroad-landing-pages';
 import { intentLandingPages } from '@/lib/intent-landing-pages';
+import { documentLandingPages } from '@/lib/document-landing-pages';
 import { applyPageExtras } from '@/lib/page-extras';
 
 export type LandingSection = {
@@ -317,6 +318,7 @@ const baseLandingPages: readonly LandingPage[] = [
   ...requestedLandingPages,
   ...abroadLandingPages,
   ...intentLandingPages,
+  ...documentLandingPages,
 ];
 
 // Şablon sayfalara sayfaya özgü içerik ve iç linkler (Search Console 'dizine eklenmedi' düzeltmesi)

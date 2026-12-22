@@ -26,6 +26,7 @@ export const translationLanguages: readonly TranslationLanguage[] = [
   { slug: 'yunanca-tercume', name: 'Yunanca', nativeName: 'Ελληνικά', flag: '🇬🇷' },
   { slug: 'azerice-tercume', name: 'Azerice', nativeName: 'Azərbaycan dili', flag: '🇦🇿' },
   { slug: 'cekce-tercume', name: 'Çekçe', nativeName: 'Čeština', flag: '🇨🇿' },
+  { slug: 'farsca-tercume', name: 'Farsça', nativeName: 'فارسی', flag: '🇮🇷' },
 ];
 
 export function getTranslationLanguage(slug: string) {

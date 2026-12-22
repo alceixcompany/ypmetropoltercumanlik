@@ -29,6 +29,9 @@ const footerServices = [
   { label: 'Rusça Tercüme', href: '/rusca-tercume' },
   { label: 'Almanca Tercüme', href: '/almanca-tercume' },
   { label: 'Fransızca Tercüme', href: '/fransizca-tercume' },
+  { label: 'Farsça Tercüme', href: '/farsca-tercume' },
+  { label: 'Noter Tercümanı', href: '/noter-tercumani' },
+  { label: 'Şirket Evrakları', href: '/sirket-evraklari-tercumesi' },
   { label: 'Apostil Süreci', href: '/apostil-onayi' },
 ];
 

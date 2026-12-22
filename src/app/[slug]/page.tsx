@@ -9,6 +9,7 @@ import { absoluteUrl, breadcrumbJsonLd, createSeoMetadata } from '@/lib/seo';
 import { getRequestSiteConfig } from '@/lib/server-seo';
 import { alternatesForTrPath } from '@/lib/intl-pages';
 import { intentSeoTitles } from '@/lib/intent-landing-pages';
+import { documentSeoTitles } from '@/lib/document-landing-pages';
 import { extraRelatedLinks } from '@/lib/related-links';
 import { abroadSeoTitles } from '@/lib/abroad-landing-pages';
 
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: Props) {
   if (!page) return {};
 
   return createSeoMetadata({
-    title: seoTitles[page.slug] ?? abroadSeoTitles[page.slug] ?? intentSeoTitles[page.slug] ?? page.title,
+    title: seoTitles[page.slug] ?? abroadSeoTitles[page.slug] ?? intentSeoTitles[page.slug] ?? documentSeoTitles[page.slug] ?? page.title,
     description: page.description,
     path: `/${page.slug}`,
     image: page.image,
@@ -200,7 +201,7 @@ export default async function LandingPage({ params }: Props) {
         <div className="relative mx-auto max-w-4xl px-5 sm:px-7 lg:px-10">
           <div className="text-center">
             <div className="lale-kicker">SIK SORULAN SORULAR</div>
-            <h2 className="mt-6 font-serif text-3xl text-[var(--dream-dark)] sm:text-4xl">{page.title} hakkında merak edilenler</h2>
+            <h2 className="mt-6 font-serif text-3xl text-[var(--dream-dark)] sm:text-4xl">{`${page.title} hakkında merak edilenler`}</h2>
           </div>
           <div className="mt-10 space-y-4">
             {page.faqs.map((faq) => (

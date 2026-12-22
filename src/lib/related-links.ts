@@ -4,6 +4,9 @@
  */
 export const extraRelatedLinks: Record<string, readonly { label: string; href: string }[]> = {
   'noter-onayli-tercume': [
+    { label: 'Noter tercümanı', href: '/noter-tercumani' },
+    { label: 'Mahkeme kararı tercümesi', href: '/mahkeme-karari-tercumesi' },
+    { label: 'Şirket evrakları tercümesi', href: '/sirket-evraklari-tercumesi' },
     { label: 'Yurt dışından noter onaylı tercüme', href: '/yurt-disindan-noter-onayli-tercume' },
     { label: 'Almanya’dan noter onaylı tercüme', href: '/almanya-noter-onayli-tercume' },
     { label: 'Tapu tercümanı', href: '/tapu-tercumani' },
@@ -12,6 +15,8 @@ export const extraRelatedLinks: Record<string, readonly { label: string; href: s
     { label: 'Online tercüman', href: '/online-tercuman' },
   ],
   'apostil-onayi': [
+    { label: 'Şirket evrakları tercümesi', href: '/sirket-evraklari-tercumesi' },
+    { label: 'Mahkeme kararı tercümesi', href: '/mahkeme-karari-tercumesi' },
     { label: 'Yurt dışından noter onaylı tercüme', href: '/yurt-disindan-noter-onayli-tercume' },
     { label: 'Almanya’dan noter onaylı tercüme', href: '/almanya-noter-onayli-tercume' },
     { label: 'Hollanda’dan noter onaylı tercüme', href: '/hollanda-noter-onayli-tercume' },
@@ -19,6 +24,9 @@ export const extraRelatedLinks: Record<string, readonly { label: string; href: s
     { label: 'Yatırım yoluyla vatandaşlık belge tercümesi', href: '/yatirim-yoluyla-vatandaslik-tercume' },
   ],
   'yeminli-tercume': [
+    { label: 'Noter tercümanı', href: '/noter-tercumani' },
+    { label: 'Farsça tercüme', href: '/farsca-tercume' },
+    { label: 'Mahkeme kararı tercümesi', href: '/mahkeme-karari-tercumesi' },
     { label: 'Yurt dışından noter onaylı tercüme', href: '/yurt-disindan-noter-onayli-tercume' },
     { label: 'Tapu tercümanı', href: '/tapu-tercumani' },
     { label: 'Yatırım yoluyla vatandaşlık belge tercümesi', href: '/yatirim-yoluyla-vatandaslik-tercume' },
@@ -26,19 +34,26 @@ export const extraRelatedLinks: Record<string, readonly { label: string; href: s
     { label: 'Online tercüman', href: '/online-tercuman' },
   ],
   'pasaport-tercumesi': [
+    { label: 'Noter tercümanı', href: '/noter-tercumani' },
     { label: 'Tapu tercümanı', href: '/tapu-tercumani' },
     { label: 'İkamet izni belge tercümesi', href: '/ikamet-izni-belge-tercumesi' },
     { label: 'Yatırım yoluyla vatandaşlık belge tercümesi', href: '/yatirim-yoluyla-vatandaslik-tercume' },
     { label: 'Yurt dışından noter onaylı tercüme', href: '/yurt-disindan-noter-onayli-tercume' },
   ],
   'sozlu-tercume': [
+    { label: 'Noter tercümanı', href: '/noter-tercumani' },
+    { label: 'Fuar tercümanı', href: '/fuar-tercumani' },
+    { label: 'Hastane tercümanı', href: '/hastane-tercumani' },
     { label: 'Online tercüman', href: '/online-tercuman' },
     { label: 'Tapu tercümanı', href: '/tapu-tercumani' },
   ],
   'simultane-tercume': [
+    { label: 'Fuar tercümanı', href: '/fuar-tercumani' },
     { label: 'Online tercüman', href: '/online-tercuman' },
   ],
   'ardil-tercume': [
+    { label: 'Fuar tercümanı', href: '/fuar-tercumani' },
+    { label: 'Hastane tercümanı', href: '/hastane-tercumani' },
     { label: 'Online tercüman', href: '/online-tercuman' },
     { label: 'Tapu tercümanı', href: '/tapu-tercumani' },
   ],
@@ -73,6 +88,8 @@ export const extraRelatedLinks: Record<string, readonly { label: string; href: s
     { label: 'Online tercüman', href: '/online-tercuman' },
   ],
   'arapca-tercume': [
+    { label: 'Farsça tercüme', href: '/farsca-tercume' },
+    { label: 'Hastane tercümanı', href: '/hastane-tercumani' },
     { label: 'Tapu tercümanı', href: '/tapu-tercumani' },
     { label: 'Yatırım yoluyla vatandaşlık belge tercümesi', href: '/yatirim-yoluyla-vatandaslik-tercume' },
     { label: 'İkamet izni belge tercümesi', href: '/ikamet-izni-belge-tercumesi' },
@@ -84,6 +101,9 @@ export const extraRelatedLinks: Record<string, readonly { label: string; href: s
     { label: 'Yatırım yoluyla vatandaşlık belge tercümesi', href: '/yatirim-yoluyla-vatandaslik-tercume' },
   ],
   'hukuki-tercume': [
+    { label: 'Mahkeme kararı tercümesi', href: '/mahkeme-karari-tercumesi' },
+    { label: 'Noter tercümanı', href: '/noter-tercumani' },
+    { label: 'Şirket evrakları tercümesi', href: '/sirket-evraklari-tercumesi' },
     { label: 'Yurt dışından noter onaylı tercüme', href: '/yurt-disindan-noter-onayli-tercume' },
     { label: 'Tapu tercümanı', href: '/tapu-tercumani' },
     { label: 'Online tercüman', href: '/online-tercuman' },
@@ -97,13 +117,29 @@ export const extraRelatedLinks: Record<string, readonly { label: string; href: s
     { label: 'İkamet izni belge tercümesi', href: '/ikamet-izni-belge-tercumesi' },
   ],
   'mecidiyekoy-tercume': [
+    { label: 'Noter tercümanı', href: '/noter-tercumani' },
+    { label: 'Şirket evrakları tercümesi', href: '/sirket-evraklari-tercumesi' },
+    { label: 'Farsça tercüme', href: '/farsca-tercume' },
     { label: 'Yurt dışından noter onaylı tercüme', href: '/yurt-disindan-noter-onayli-tercume' },
     { label: 'Online tercüman', href: '/online-tercuman' },
     { label: 'Tapu tercümanı', href: '/tapu-tercumani' },
   ],
   'sisli-tercume-burosu': [
+    { label: 'Noter tercümanı', href: '/noter-tercumani' },
+    { label: 'Fuar tercümanı', href: '/fuar-tercumani' },
+    { label: 'Mahkeme kararı tercümesi', href: '/mahkeme-karari-tercumesi' },
     { label: 'Yurt dışından noter onaylı tercüme', href: '/yurt-disindan-noter-onayli-tercume' },
     { label: 'Online tercüman', href: '/online-tercuman' },
     { label: 'Tapu tercümanı', href: '/tapu-tercumani' },
+  ],
+  'tibbi-tercume': [
+    { label: 'Hastane tercümanı', href: '/hastane-tercumani' },
+  ],
+  'kurumsal-tercume': [
+    { label: 'Şirket evrakları tercümesi', href: '/sirket-evraklari-tercumesi' },
+    { label: 'Fuar tercümanı', href: '/fuar-tercumani' },
+  ],
+  'ekonomi-ve-finans-tercume': [
+    { label: 'Şirket evrakları tercümesi', href: '/sirket-evraklari-tercumesi' },
   ],
 };

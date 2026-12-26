@@ -1,10 +1,12 @@
 /**
- * Almanca ve Rusça açılış sayfaları (/de/..., /ru/...).
+ * Almanca, Rusça, Arapça ve Farsça açılış sayfaları (/de/..., /ru/..., /ar/..., /fa/...).
  * Her sayfanın Türkçe (trPath) ve İngilizce (enPath) karşılığı varsa hreflang ile bağlanır.
  */
 import { englishAlternateForTrPath } from '@/lib/en-pages';
+import { arabicPages } from '@/lib/arabic-pages';
 
-export type IntlLocale = 'de' | 'ru';
+export type IntlLocale = 'de' | 'ru' | 'ar' | 'fa';
+export const intlDir = (locale: IntlLocale) => (locale === 'ar' || locale === 'fa' ? 'rtl' : 'ltr');
 export type IntlSection = { title: string; paragraphs: readonly string[]; bullets?: readonly string[] };
 export type IntlFaq = { question: string; answer: string };
 
@@ -62,6 +64,32 @@ export const intlLabels: Record<IntlLocale, {
     trLink: 'турецкий',
     enLink: 'английский',
     home: 'Главная',
+  },
+  ar: {
+    kicker: 'YP METROPOL · مكتب ترجمة محلفة · إسطنبول',
+    quoteTitle: 'اطلب عرض سعر',
+    quoteText: 'أرسل صورة أو ملف PDF لوثيقتك، ونرد عليك بالسعر والمدة.',
+    waButton: 'أرسل وثائقك عبر واتساب',
+    waMessage: 'مرحباً، أريد عرض سعر بخصوص: ',
+    faqTitle: 'أسئلة شائعة',
+    more: 'صفحات أخرى بالعربية',
+    trLabel: 'لغات أخرى:',
+    trLink: 'التركية',
+    enLink: 'الإنجليزية',
+    home: 'الرئيسية',
+  },
+  fa: {
+    kicker: 'YP METROPOL · دفتر ترجمه رسمی · استانبول',
+    quoteTitle: 'دریافت قیمت',
+    quoteText: 'عکس یا PDF مدرک را بفرستید تا قیمت و زمان را اعلام کنیم.',
+    waButton: 'ارسال مدارک در واتساپ',
+    waMessage: 'سلام، برای این مورد قیمت می‌خواهم: ',
+    faqTitle: 'پرسش‌های متداول',
+    more: 'صفحه‌های دیگر',
+    trLabel: 'زبان‌های دیگر:',
+    trLink: 'ترکی',
+    enLink: 'انگلیسی',
+    home: 'خانه',
   },
 };
 
@@ -362,6 +390,7 @@ export const intlPages: readonly IntlPage[] = [
       ruOnline,
     ],
   },
+  ...arabicPages,
 ];
 
 export function getIntlPage(locale: IntlLocale, slug: string) {
@@ -372,7 +401,7 @@ export function intlPagesFor(locale: IntlLocale) {
   return intlPages.filter((page) => page.locale === locale);
 }
 
-/** Türkçe sayfa yolu → hreflang alternatifleri (en, de, ru) */
+/** Türkçe sayfa yolu → hreflang alternatifleri (en, de, ru, ar, fa) */
 export function alternatesForTrPath(trPath: string): Record<string, string> | undefined {
   const result: Record<string, string> = {};
   const en = englishAlternateForTrPath[trPath];

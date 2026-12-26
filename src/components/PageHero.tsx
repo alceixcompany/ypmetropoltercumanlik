@@ -24,7 +24,7 @@ const PageHero = ({
 
   return (
     <section className={`relative flex items-center overflow-hidden bg-[#1c1916] text-white ${heightClassName}`}>
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 rtl:-scale-x-100">
         <Image
           src={image}
           alt={imageAlt}
@@ -47,7 +47,7 @@ const PageHero = ({
             </span>
           </div>
 
-          <h1 className={`font-serif text-[46px] font-normal leading-[0.96] text-white sm:text-[62px] lg:text-[78px] ${isCenter ? 'mx-auto max-w-[12ch]' : 'max-w-[12ch]'}`}>
+          <h1 className={`font-serif text-[46px] font-normal leading-[0.96] text-white sm:text-[62px] lg:text-[78px] rtl:max-w-[18ch] rtl:text-[36px] rtl:leading-[1.35] rtl:sm:text-[46px] rtl:lg:text-[54px] ${isCenter ? 'mx-auto max-w-[12ch]' : 'max-w-[12ch]'}`}>
             {title}
           </h1>
 

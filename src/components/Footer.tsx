@@ -169,6 +169,8 @@ const Footer = () => {
             ))}
             <Link href="/hizmet-bolgelerimiz" className="transition-colors hover:text-[var(--lale-gold)]">Tüm bölgeler</Link>
             <Link href="/en" hrefLang="en" className="transition-colors hover:text-[var(--lale-gold)]">English</Link>
+            <Link href="/ar/tarjama-muhallafa-turkiya" hrefLang="ar" lang="ar" className="transition-colors hover:text-[var(--lale-gold)]">العربية</Link>
+            <Link href="/fa/tarjome-rasmi-turkiye-iran" hrefLang="fa" lang="fa" className="transition-colors hover:text-[var(--lale-gold)]">فارسی</Link>
           </nav>
         </div>
 

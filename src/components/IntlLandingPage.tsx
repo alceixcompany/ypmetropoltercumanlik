@@ -4,7 +4,7 @@ import { FiArrowRight, FiCheckCircle, FiMail, FiMapPin, FiMessageCircle, FiPhone
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
 import HtmlLang from '@/components/en/HtmlLang';
-import { getIntlPage, intlLabels, intlPagesFor, type IntlLocale, type IntlPage } from '@/lib/intl-pages';
+import { getIntlPage, intlDir, intlLabels, intlPagesFor, type IntlLocale, type IntlPage } from '@/lib/intl-pages';
 import { absoluteUrl, breadcrumbJsonLd, createSeoMetadata } from '@/lib/seo';
 import { getRequestSiteConfig } from '@/lib/server-seo';
 
@@ -65,7 +65,7 @@ export default async function IntlLandingPage({ locale, slug }: { locale: IntlLo
   const others = intlPagesFor(locale).filter((p) => p.slug !== page.slug);
 
   return (
-    <main lang={locale} data-no-translate className="page-flow min-h-screen">
+    <main lang={locale} dir={intlDir(locale)} data-no-translate className="page-flow min-h-screen">
       <HtmlLang lang={locale} />
       <JsonLd data={jsonLd} />
       <PageHero eyebrow={page.eyebrow} title={page.title} description={page.description} image={page.image} imageAlt={page.title} />
@@ -100,16 +100,16 @@ export default async function IntlLandingPage({ locale, slug }: { locale: IntlLo
             <p className="mt-3 text-sm leading-7 text-[var(--dream-text)]">{t.quoteText}</p>
             <div className="mt-6 space-y-4 text-sm text-[var(--dream-text)]">
               <a href={wa} className="flex items-center gap-3 hover:text-[var(--lale-gold)]">
-                <FiMessageCircle className="h-5 w-5 text-[var(--lale-gold)]" /> WhatsApp {site.whatsappDisplay}
+                <FiMessageCircle className="h-5 w-5 text-[var(--lale-gold)]" /> WhatsApp <span dir="ltr">{site.whatsappDisplay}</span>
               </a>
               <a href={'tel:' + site.phone} className="flex items-center gap-3 hover:text-[var(--lale-gold)]">
-                <FiPhone className="h-5 w-5 text-[var(--lale-gold)]" /> {site.phoneDisplay}
+                <FiPhone className="h-5 w-5 text-[var(--lale-gold)]" /> <span dir="ltr">{site.phoneDisplay}</span>
               </a>
               <a href={'mailto:' + site.email} className="flex items-center gap-3 hover:text-[var(--lale-gold)]">
                 <FiMail className="h-5 w-5 text-[var(--lale-gold)]" /> {site.email}
               </a>
               <p className="flex items-start gap-3">
-                <FiMapPin className="mt-0.5 h-5 w-5 shrink-0 text-[var(--lale-gold)]" /> {site.address.display}
+                <FiMapPin className="mt-0.5 h-5 w-5 shrink-0 text-[var(--lale-gold)]" /> <span dir="ltr">{site.address.display}</span>
               </p>
             </div>
             <a href={wa} className="lale-gold-button mt-8 w-full justify-center">{t.waButton}</a>
@@ -162,7 +162,7 @@ export default async function IntlLandingPage({ locale, slug }: { locale: IntlLo
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((other) => (
                 <Link key={other.slug} href={'/' + locale + '/' + other.slug} className="group flex items-center justify-between rounded-[16px] border border-[rgba(195,149,58,0.16)] bg-white/88 p-5 text-sm font-medium text-[var(--dream-dark)] hover:border-[rgba(195,149,58,0.4)]">
-                  {other.title} <FiArrowRight className="text-[var(--lale-gold)] transition-transform group-hover:translate-x-1" />
+                  {other.title} <FiArrowRight className="text-[var(--lale-gold)] shrink-0 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                 </Link>
               ))}
             </div>

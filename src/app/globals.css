@@ -780,3 +780,8 @@
     @apply p-8;
   }
 }
+
+/* Arapça/Farsça sayfalar: harf aralığı bitişik yazıyı bozar */
+main[dir='rtl'] * {
+  letter-spacing: 0 !important;
+}

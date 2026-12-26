@@ -88,6 +88,7 @@ export const extraRelatedLinks: Record<string, readonly { label: string; href: s
     { label: 'Online tercüman', href: '/online-tercuman' },
   ],
   'arapca-tercume': [
+    { label: 'Yurt dışından noter onaylı tercüme', href: '/yurt-disindan-noter-onayli-tercume' },
     { label: 'Farsça tercüme', href: '/farsca-tercume' },
     { label: 'Hastane tercümanı', href: '/hastane-tercumani' },
     { label: 'Tapu tercümanı', href: '/tapu-tercumani' },

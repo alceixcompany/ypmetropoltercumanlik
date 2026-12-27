@@ -40,7 +40,7 @@ type SeoMetadataOptions = {
   /** Bu sayfanın diğer dillerdeki karşılıkları (hreflang), ör. { en: '/en/sworn-translator-istanbul' } */
   alternateLanguages?: Record<string, string>;
   /** Sayfanın kendi dili (varsayılan tr-TR) */
-  locale?: 'tr-TR' | 'en' | 'de' | 'ru' | 'ar' | 'fa';
+  locale?: 'tr-TR' | 'en' | 'de' | 'ru' | 'ar' | 'fa' | 'fr';
 };
 
 export function absoluteUrl(path = "/", site: SiteConfig = siteConfig) {
@@ -148,7 +148,7 @@ export function createSeoMetadata({
       description,
       url,
       siteName: site.name,
-      locale: locale === 'tr-TR' ? site.locale : ({ en: 'en_US', de: 'de_DE', ru: 'ru_RU', ar: 'ar_AR', fa: 'fa_IR' } as Record<string, string>)[locale],
+      locale: locale === 'tr-TR' ? site.locale : ({ en: 'en_US', de: 'de_DE', ru: 'ru_RU', ar: 'ar_AR', fa: 'fa_IR', fr: 'fr_FR' } as Record<string, string>)[locale],
       type,
       images: [
         {

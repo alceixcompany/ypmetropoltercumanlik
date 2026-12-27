@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FiArrowRight, FiCheckCircle, FiMail, FiMapPin, FiMessageCircle, FiPhone } from 'react-icons/fi';
+import { IntlPostCards } from '@/components/IntlHubPage';
 import JsonLd from '@/components/JsonLd';
 import PageHero from '@/components/PageHero';
 import HtmlLang from '@/components/en/HtmlLang';
@@ -44,7 +45,7 @@ export default async function IntlLandingPage({ locale, slug }: { locale: IntlLo
   const wa = 'https://wa.me/' + site.whatsapp.replace('+', '') + '?text=' + encodeURIComponent(t.waMessage + page.title);
 
   const jsonLd = [
-    breadcrumbJsonLd([{ name: t.home, path: '/' }, { name: page.title, path }], site),
+    breadcrumbJsonLd([{ name: t.home, path: '/' + locale }, { name: page.title, path }], site),
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
@@ -154,6 +155,8 @@ export default async function IntlLandingPage({ locale, slug }: { locale: IntlLo
           </div>
         </div>
       </section>
+
+      <IntlPostCards locale={locale} />
 
       {others.length > 0 && (
         <section className="lale-light-section pb-24">

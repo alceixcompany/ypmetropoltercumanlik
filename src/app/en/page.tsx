@@ -19,7 +19,7 @@ export async function generateMetadata() {
     keywords: ['translation office istanbul', 'translator istanbul', 'sworn translator istanbul', 'english translation office turkey'],
     site,
     locale: 'en',
-    alternateLanguages: { 'tr-TR': '/' },
+    alternateLanguages: { 'tr-TR': '/', ar: '/ar', fa: '/fa', ru: '/ru', de: '/de', fr: '/fr' },
   });
 }
 

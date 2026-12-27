@@ -1,0 +1,122 @@
+/** Yurt dışı için ek ülke sayfaları (27.12.2026): Umman-Bahreyn, Yemen, Kazakistan-Özbekistan, Fransızca. Apostil bilgisi HCCH tablosundan. */
+import type { IntlPage } from '@/lib/intl-pages';
+
+const image = '/yp-metropol/home/document-review-v2.webp';
+const arPrice = { question: 'كم تكلفة الترجمة وكم تستغرق؟', answer: 'يتحدد ذلك حسب اللغة وعدد الصفحات والحاجة إلى تصديق النوتر. أرسل صورة الوثيقة عبر واتساب لنرد عليك بسعر ومدة قبل البدء.' };
+
+export const abroadIntlPages: readonly IntlPage[] = [
+  {
+    locale: 'ar',
+    slug: 'tarjama-wathaiq-oman-bahrayn',
+    eyebrow: 'عُمان والبحرين ← تركيا',
+    title: 'ترجمة وثائق عُمان والبحرين إلى التركية',
+    description: 'ترجمة وثائق عُمانية وبحرينية إلى التركية مع تصديق النوتر في إسطنبول: وكالات، عقود زواج، شهادات وسجلات تجارية. الأبوستيل أولاً ثم الترجمة أونلاين.',
+    intro: 'عُمان والبحرين طرفان في اتفاقية الأبوستيل، وهذا يختصر الطريق مقارنة بدول خليجية أخرى: لا حاجة عادة إلى تصديق القنصلية التركية بعد الأبوستيل. نترجم الوثيقة مع ختمها إلى التركية ونتابع تصديقها لدى النوتر.',
+    image,
+    highlights: ['مسار الأبوستيل بدلاً من التصديق القنصلي', 'وكالات العقار والمحاكم والشركات', 'كتابة الاسم حسب الجواز', 'متابعة كتابية عبر واتساب'],
+    keywords: ['ترجمة وثائق عمانية الى التركية', 'ترجمة وثائق بحرينية للتركية', 'ابوستيل عمان تركيا', 'ابوستيل البحرين تركيا', 'وكالة من عمان الى تركيا'],
+    sections: [
+      { title: 'وثائق من سلطنة عُمان', paragraphs: ['أكثر ما يصلنا من عُمان وكالات لشراء عقار أو بيعه، ووثائق عائلية للإقامة. أرسل الوثيقة بكل صفحاتها، بما فيها الصفحة التي عليها الأبوستيل.'], bullets: ['وكالة صادرة عن الكاتب بالعدل', 'عقد زواج وشهادة ميلاد', 'إعلام شرعي', 'سجل تجاري', 'شهادات دراسية'] },
+      { title: 'وثائق من البحرين', paragraphs: ['نترجم الوثائق البحرينية الصادرة بالعربية أو بالإنجليزية. وإذا كانت الوثيقة باللغتين فنشير إلى ذلك في الترجمة ونعتمد النص الأصلي.'], bullets: ['توكيل من كاتب العدل', 'وثيقة زواج أو طلاق', 'شهادة ميلاد', 'السجل التجاري وعقد التأسيس', 'شهادة حسن سيرة'] },
+      { title: 'إذا كنت مقيماً في عُمان أو البحرين ولست مواطناً', paragraphs: ['العبرة ببلد إصدار الوثيقة. فالوثيقة المصرية أو الأردنية أو السورية التي تحملها تتبع مسار بلدها، حتى لو كنت مقيماً في مسقط أو المنامة. أما ما صدر عن السلطات العُمانية أو البحرينية فيتبع مسار الأبوستيل.'] },
+      { title: 'وكالة لمعاملة عقارية', paragraphs: ['تطلب دائرة الطابو في تركيا صورة حديثة للموكّل مصدقة على الوكالة، وصلاحية صريحة للشراء أو البيع. راجع هذه النقطة قبل أن توقّع، فهي سبب متكرر لإعادة الوكالات.'] },
+    ],
+    faqs: [
+      { question: 'هل أذهب إلى السفارة التركية بعد الأبوستيل؟', answer: 'الأصل أن الأبوستيل يغني عن تصديق القنصلية بين الدول الأطراف. اسأل الجهة التي ستستلم الوثيقة إذا كان لديها شرط خاص.' },
+      { question: 'وثيقتي بالإنجليزية، هل تُترجم؟', answer: 'نعم، من الإنجليزية إلى التركية مباشرة. الدوائر التركية تطلب عادة نصاً تركياً.' },
+      arPrice,
+    ],
+  },
+  {
+    locale: 'ar',
+    slug: 'tarjama-wathaiq-yaman',
+    eyebrow: 'اليمن ← تركيا',
+    title: 'ترجمة الوثائق اليمنية إلى التركية',
+    description: 'ترجمة جوازات وشهادات ميلاد وعقود زواج وشهادات ووكالات يمنية إلى التركية مع تصديق النوتر. أرسل وثيقتك من اليمن أو من أي بلد عبر واتساب.',
+    intro: 'نترجم الوثائق اليمنية للدراسة والإقامة والزواج والمعاملات العقارية في تركيا. كثير من عملائنا اليمنيين يقيمون في بلد ثالث، لذلك نعمل من الصور ونوضح مسبقاً متى يلزم الأصل.',
+    image,
+    highlights: ['وثائق مكتوبة بخط اليد أو مطبوعة', 'توحيد الاسم في كل الوثائق', 'شهادات وكشوف درجات للجامعات', 'إمكانية استلام قريبك في إسطنبول'],
+    keywords: ['ترجمة وثائق يمنية الى التركية', 'ترجمة شهادة ثانوية يمنية', 'ترجمة عقد زواج يمني', 'تصديق وثائق يمنية لتركيا', 'مترجم محلف يمني تركيا'],
+    sections: [
+      { title: 'الوثائق الأكثر طلباً', paragraphs: ['نحافظ على أرقام القيد والسجل كما وردت، لأن الدوائر تقارنها بين وثيقة وأخرى.'], bullets: ['شهادة الميلاد والبطاقة العائلية', 'عقد الزواج أو الطلاق', 'شهادة الثانوية العامة وكشف الدرجات', 'الشهادة الجامعية', 'وكالة شرعية', 'صحيفة الحالة الجنائية'] },
+      { title: 'تصديق الوثيقة اليمنية', paragraphs: ['اليمن ليس طرفاً في اتفاقية الأبوستيل. المسار المعتاد هو تصديق الجهة المصدرة والخارجية ثم البعثة التركية المختصة.', 'إذا كنت خارج اليمن أو تعذر عليك أحد هذه الأختام، فاسأل الجهة التركية عن البديل الذي تقبله قبل أن تدفع ثمن الترجمة. القرار لها وليس لمكتب الترجمة.'] },
+      { title: 'الأسماء واللقب', paragraphs: ['قد يظهر اللقب في الجواز ولا يظهر في الشهادة المدرسية. نترجم كل وثيقة كما هي ونعتمد الكتابة اللاتينية في الجواز. وإذا كان الاختلاف كبيراً فقد تطلب الجهة وثيقة تثبت أن الاسمين لشخص واحد.'] },
+      { title: 'للطلاب', paragraphs: ['للتسجيل النهائي في الجامعة تحتاج عادة إلى معادلة الثانوية من مديرية التعليم في تركيا، وهي غير القبول الجامعي. جهّز أصل الشهادة وكشف الدرجات، وصدّقهما قبل السفر إن أمكن.'] },
+    ],
+    faqs: [
+      { question: 'وثيقتي بخط اليد، هل تُترجم؟', answer: 'نعم إذا كانت مقروءة. ونشير في الترجمة إلى أي جزء غير واضح بدلاً من تخمينه.' },
+      { question: 'أنا في السعودية ووثيقتي يمنية، هل أضع عليها أبوستيل سعودياً؟', answer: 'لا، فالأبوستيل يصدر عن بلد الوثيقة نفسه. الوثيقة اليمنية تتبع مسار التصديق الخاص باليمن.' },
+      arPrice,
+    ],
+  },
+  {
+    locale: 'ru',
+    slug: 'perevod-dokumentov-kazahstan-uzbekistan',
+    eyebrow: 'КАЗАХСТАН · УЗБЕКИСТАН · КЫРГЫЗСТАН',
+    title: 'Перевод документов из Казахстана и Узбекистана на турецкий',
+    description: 'Перевод документов из Казахстана, Узбекистана и Кыргызстана на турецкий с нотариальным заверением в Стамбуле: ВНЖ, брак, учёба, Тапу. Онлайн в WhatsApp.',
+    intro: 'Документы из стран Центральной Азии часто двуязычные: государственный язык и русский. Мы переводим их на турецкий у присяжного переводчика в Стамбуле и передаём перевод на заверение нотариусу. Начать можно из дома: достаточно скана.',
+    image,
+    highlights: ['Переводы с русского и языков региона по согласованию', 'Проверяем апостиль до начала перевода', 'Имя пишем как в загранпаспорте', 'Копию отправляем онлайн'],
+    keywords: ['перевод документов Казахстан Турция', 'перевод документов Узбекистан на турецкий', 'апостиль Казахстан Турция', 'нотариальный перевод в Стамбуле', 'документы для ВНЖ в Турции'],
+    sections: [
+      { title: 'Апостиль: общее правило', paragraphs: ['Казахстан, Узбекистан, Кыргызстан и Таджикистан входят в Гаагскую конвенцию об апостиле. Документ из этих стран для Турции обычно сначала получает апостиль дома, а потом перевод на турецкий.', 'Туркменистана в списке участников нет, поэтому порядок легализации уточните в консульстве Турции. Двусторонние договоры могут упрощать правила для отдельных документов: спросите принимающее учреждение.'] },
+      { title: 'Какие документы присылают чаще всего', paragraphs: ['Пришлите обе стороны документа: печать и апостиль часто стоят на обороте.'], bullets: ['свидетельство о рождении и о браке', 'справка о семейном положении', 'справка о несудимости', 'аттестат, диплом и приложение с оценками', 'согласие родителя на выезд или ВНЖ ребёнка', 'доверенность на сделку с недвижимостью', 'документы компании'] },
+      { title: 'Двуязычные документы', paragraphs: ['Если в документе есть полный русский текст, перевод можно сделать с него. Если на русском только часть, нужен переводчик с государственного языка. Мы скажем об этом сразу после просмотра скана, чтобы не переделывать работу.'] },
+      { title: 'Имена и буквы', paragraphs: ['Латинское написание в свидетельстве, старом и новом паспорте может различаться. Мы берём написание из действующего загранпаспорта. Пришлите его фото вместе с документом.'] },
+    ],
+    faqs: [
+      { question: 'Можно ли перевести документ на турецкий в Казахстане или Узбекистане?', answer: 'Можно, но такому переводу может понадобиться отдельное заверение. Обычно проще сделать перевод у присяжного переводчика в Турции.' },
+      { question: 'Нужен ли оригинал?', answer: 'Для расчёта и перевода достаточно скана. Для нотариуса может понадобиться оригинал, об этом скажем заранее.' },
+      { question: 'Сколько стоит перевод?', answer: 'Цена зависит от языка, объёма и заверения. Отправьте скан в WhatsApp, и мы назовём стоимость и срок до начала работы.' },
+    ],
+  },
+  {
+    locale: 'fr',
+    slug: 'traduction-assermentee-turquie',
+    trPath: '/yurt-disindan-noter-onayli-tercume',
+    enPath: '/en/translation-from-abroad-turkey',
+    eyebrow: 'TRADUCTION FRANÇAIS – TURC',
+    title: 'Traduction assermentée en Turquie, depuis l’étranger',
+    description: 'Traduction assermentée français-turc à Istanbul avec certification notariale. Envoyez vos documents depuis la France, la Belgique, la Suisse ou le Canada.',
+    intro: 'Vous vivez à l’étranger et une administration turque vous demande un document en turc ? YP Metropol, à Mecidiyeköy (Istanbul), fait traduire vos documents par des traducteurs assermentés en Turquie et s’occupe de la certification par un notaire turc, le plus souvent sans déplacement de votre part.',
+    image,
+    highlights: ['Envoi par WhatsApp ou e-mail', 'Traducteurs assermentés en Turquie (yeminli tercüman)', 'Certification par un notaire turc', 'Contrôle de l’apostille avant la traduction'],
+    keywords: ['traduction assermentée Turquie', 'traducteur assermenté français turc Istanbul', 'traduction français turc notariée', 'traduction document officiel turc', 'bureau de traduction Istanbul'],
+    sections: [
+      { title: 'Traduction assermentée ou notariée ?', paragraphs: ['La traduction assermentée (yeminli tercüme) est signée et tamponnée par un traducteur ayant prêté serment en Turquie. Pour la traduction notariée (noter onaylı tercüme), un notaire turc certifie en plus la signature du traducteur.', 'Le registre foncier, les tribunaux et les services de l’immigration demandent en général la version notariée. Indiquez-nous l’organisme et nous préparons la bonne forme.'] },
+      { title: 'Comment ça se passe', paragraphs: ['Tout peut se faire par écrit, sans contrainte de décalage horaire.'], bullets: ['Vous envoyez un scan ou une photo lisible', 'Vous précisez la démarche et l’organisme turc', 'Vous recevez le prix et le délai', 'Traduction, puis certification notariale', 'Copie numérique, puis remise ou envoi de l’original'] },
+      { title: 'Apostille : dans quel ordre ?', paragraphs: ['La France, la Belgique, la Suisse, le Luxembourg, le Canada et la Turquie sont membres de la Convention Apostille. Un document destiné à la Turquie reçoit donc en principe l’apostille dans son pays d’origine, puis il est traduit avec l’apostille.', 'Certains extraits d’état civil plurilingues peuvent en être dispensés. Posez la question à l’organisme turc avant d’engager des frais.'] },
+      { title: 'Documents traduits le plus souvent', paragraphs: ['Vous pouvez nous envoyer un autre type de document pour vérification.'], bullets: ['Acte de naissance et acte de mariage', 'Jugement de divorce et certificat de non-appel', 'Casier judiciaire', 'Procuration notariée', 'Diplômes et relevés de notes', 'Extrait Kbis et statuts de société', 'Acte de notoriété et documents de succession'] },
+      { title: 'Et pour un document turc destiné à la France ?', paragraphs: ['Les administrations françaises, belges ou suisses demandent souvent un traducteur agréé dans leur propre pays. Demandez-leur si une traduction faite en Turquie est acceptée. Nous préférons vous le dire avant la commande.'] },
+    ],
+    faqs: [
+      { question: 'Dois-je venir à Istanbul ?', answer: 'Dans la plupart des cas, non. Certaines démarches demandent l’original : nous vous prévenons après examen du document.' },
+      { question: 'Quel est le prix ?', answer: 'Il dépend de la langue, du nombre de pages et de la certification. Envoyez le document sur WhatsApp pour recevoir un prix avant de commencer.' },
+      { question: 'Un interprète peut-il assister à un rendez-vous ?', answer: 'Oui, sur place à Istanbul ou en ligne. Indiquez la date, le sujet et la durée prévue.' },
+    ],
+  },
+  {
+    locale: 'fr',
+    slug: 'traduction-documents-algerie-maroc-tunisie',
+    eyebrow: 'ALGÉRIE · MAROC · TUNISIE',
+    title: 'Documents d’Algérie, du Maroc et de Tunisie pour la Turquie',
+    description: 'Traduction en turc de documents algériens, marocains et tunisiens, en arabe ou en français, avec certification notariale à Istanbul et contrôle de l’apostille.',
+    intro: 'Résidence, études, mariage, achat immobilier ou société en Turquie : vos documents peuvent être en arabe, en français ou dans les deux langues. Nous choisissons la langue source la plus sûre, puis nous livrons une traduction turque acceptable par l’organisme concerné.',
+    image,
+    highlights: ['Traduction depuis l’arabe et depuis le français', 'Apostille vérifiée avant de commencer', 'Même orthographe du nom sur tous les documents', 'Suivi par WhatsApp'],
+    keywords: ['traduction documents algériens turc', 'traduction documents marocains Turquie', 'apostille Algérie Turquie', 'apostille Maroc Turquie', 'traduction acte de naissance tunisien turc'],
+    sections: [
+      { title: 'Apostille dans les trois pays', paragraphs: ['Le Maroc et la Tunisie appliquent déjà la Convention Apostille. Pour l’Algérie, elle est entrée en vigueur en juillet 2026 : un document légalisé avant cette date selon l’ancienne procédure doit être présenté à l’organisme turc, qui vous dira s’il l’accepte.', 'L’apostille est délivrée par le pays qui a émis le document. Un consulat turc ne peut pas la remplacer par sa propre apostille.'] },
+      { title: 'Arabe ou français ?', paragraphs: ['Quand un document existe dans les deux langues, comparez les noms et les dates avant de nous l’envoyer. S’il y a une différence, signalez-la : l’administration turque peut bloquer un dossier pour une seule lettre.', 'Les actes notariés et les décisions de justice sont en général traduits depuis la langue de l’original signé.'] },
+      { title: 'Documents fréquents', paragraphs: ['Envoyez le recto et le verso, avec toutes les pages scellées.'], bullets: ['Extrait de naissance et livret de famille', 'Acte de mariage ou de divorce', 'Certificat de célibat', 'Baccalauréat, diplômes et relevés de notes', 'Casier judiciaire', 'Procuration', 'Registre de commerce et statuts'] },
+      { title: 'Étudiants', paragraphs: ['L’inscription définitive dans une université turque demande souvent l’équivalence du baccalauréat (denklik), délivrée par l’Éducation nationale turque. Préparez l’original, les relevés de notes et l’apostille avant le départ.'] },
+      { title: 'Vous vivez en France ou en Belgique', paragraphs: ['C’est le pays d’émission qui compte. Un acte marocain suit la procédure marocaine, même si vous habitez à Lyon. Une procuration signée chez un notaire français porte une apostille française.'] },
+    ],
+    faqs: [
+      { question: 'Puis-je tout envoyer en ligne ?', answer: 'Oui pour le devis et la traduction. L’original peut être demandé pour la certification notariale.' },
+      { question: 'Mon nom est écrit de deux façons, que faire ?', answer: 'Envoyez aussi votre passeport. Nous suivons son orthographe et nous signalons la différence. Une erreur dans l’acte lui-même doit être corrigée dans le pays d’origine.' },
+      { question: 'Combien de temps faut-il ?', answer: 'Cela dépend du volume et de la langue. Vous recevez un délai avec le devis, avant toute commande.' },
+    ],
+  },
+];

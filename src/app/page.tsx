@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     alternates: {
       canonical: site.url,
-      languages: { 'tr-TR': site.url, en: `${site.url}/en`, 'x-default': site.url },
+      languages: { 'tr-TR': site.url, en: `${site.url}/en`, ar: `${site.url}/ar`, fa: `${site.url}/fa`, ru: `${site.url}/ru`, de: `${site.url}/de`, fr: `${site.url}/fr`, 'x-default': site.url },
     },
   };
 }

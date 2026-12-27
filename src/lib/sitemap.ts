@@ -9,7 +9,8 @@ import { serviceAreas } from '@/lib/service-areas'
 import { landingPages } from '@/lib/landing-pages'
 import { areaHref, languageHref, serviceHref } from '@/lib/site-links'
 import { englishPages } from '@/lib/en-pages'
-import { intlPages } from '@/lib/intl-pages'
+import { intlLocales, intlPages } from '@/lib/intl-pages'
+import { intlPostPath, intlPosts } from '@/lib/intl-posts'
 import { createNewsSlug } from '@/lib/news-slug';
 
 export type SitemapEntry = MetadataRoute.Sitemap[number]
@@ -124,6 +125,18 @@ export function getEnglishEntries(site: SiteConfig = siteConfig): MetadataRoute.
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+    })),
+    ...intlLocales.map((locale) => ({
+      url: absoluteSitemapUrl('/' + locale, site),
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
+    ...intlPosts.map((post) => ({
+      url: absoluteSitemapUrl(intlPostPath(post), site),
+      lastModified: new Date(post.date),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     })),
     ...intlPages.map((page) => ({
       url: absoluteSitemapUrl('/' + page.locale + '/' + page.slug, site),

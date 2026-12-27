@@ -1,11 +1,13 @@
 /**
- * Almanca, Rusça, Arapça ve Farsça açılış sayfaları (/de/..., /ru/..., /ar/..., /fa/...).
+ * Almanca, Rusça, Arapça, Farsça ve Fransızca açılış sayfaları (/de/..., /ru/..., /ar/..., /fa/..., /fr/...).
  * Her sayfanın Türkçe (trPath) ve İngilizce (enPath) karşılığı varsa hreflang ile bağlanır.
  */
 import { englishAlternateForTrPath } from '@/lib/en-pages';
 import { arabicPages } from '@/lib/arabic-pages';
+import { abroadIntlPages } from '@/lib/abroad-intl-pages';
 
-export type IntlLocale = 'de' | 'ru' | 'ar' | 'fa';
+export type IntlLocale = 'de' | 'ru' | 'ar' | 'fa' | 'fr';
+export const intlLocales: readonly IntlLocale[] = ['ar', 'fa', 'ru', 'de', 'fr'];
 export const intlDir = (locale: IntlLocale) => (locale === 'ar' || locale === 'fa' ? 'rtl' : 'ltr');
 export type IntlSection = { title: string; paragraphs: readonly string[]; bullets?: readonly string[] };
 export type IntlFaq = { question: string; answer: string };
@@ -90,6 +92,19 @@ export const intlLabels: Record<IntlLocale, {
     trLink: 'ترکی',
     enLink: 'انگلیسی',
     home: 'خانه',
+  },
+  fr: {
+    kicker: 'YP METROPOL · BUREAU DE TRADUCTION · ISTANBUL',
+    quoteTitle: 'Demander un devis',
+    quoteText: 'Envoyez une photo ou un PDF de votre document. Nous répondons avec le prix et le délai.',
+    waButton: 'Envoyer mes documents par WhatsApp',
+    waMessage: 'Bonjour, je souhaite un devis pour : ',
+    faqTitle: 'Questions fréquentes',
+    more: 'Autres pages en français',
+    trLabel: 'Autres langues :',
+    trLink: 'turc',
+    enLink: 'anglais',
+    home: 'Accueil',
   },
 };
 
@@ -391,6 +406,7 @@ export const intlPages: readonly IntlPage[] = [
     ],
   },
   ...arabicPages,
+  ...abroadIntlPages,
 ];
 
 export function getIntlPage(locale: IntlLocale, slug: string) {
@@ -401,7 +417,7 @@ export function intlPagesFor(locale: IntlLocale) {
   return intlPages.filter((page) => page.locale === locale);
 }
 
-/** Türkçe sayfa yolu → hreflang alternatifleri (en, de, ru, ar, fa) */
+/** Türkçe sayfa yolu → hreflang alternatifleri (en, de, ru, ar, fa, fr) */
 export function alternatesForTrPath(trPath: string): Record<string, string> | undefined {
   const result: Record<string, string> = {};
   const en = englishAlternateForTrPath[trPath];

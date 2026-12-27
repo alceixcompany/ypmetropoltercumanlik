@@ -1,4 +1,5 @@
 import JsonLd from '@/components/JsonLd';
+import AllNewsLinks from '@/components/AllNewsLinks';
 import NewsListClient from './NewsListClient';
 import { absoluteUrl, breadcrumbJsonLd } from '@/lib/seo';
 import { getRequestSiteConfig } from '@/lib/server-seo';
@@ -48,6 +49,7 @@ export default async function NewsPage() {
           .sort((a, b) => (a.order || 0) - (b.order || 0))
           .map((h) => ({ ...h, content: '' }))}
       />
+      <AllNewsLinks news={posts} />
     </>
   );
 }

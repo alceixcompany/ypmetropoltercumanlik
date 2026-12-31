@@ -5,6 +5,7 @@
  */
 
 import { englishExtraPages } from '@/lib/en-extra-pages';
+import { englishGlobalPages } from '@/lib/en-global-pages';
 
 export type EnglishSection = { title: string; paragraphs: readonly string[]; bullets?: readonly string[] };
 export type EnglishFaq = { question: string; answer: string };
@@ -234,6 +235,7 @@ export const englishPages: readonly EnglishPage[] = [
     ],
   },
   ...englishExtraPages,
+  ...englishGlobalPages,
 ];
 
 export function getEnglishPage(slug: string) {

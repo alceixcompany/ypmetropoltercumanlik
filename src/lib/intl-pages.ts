@@ -5,6 +5,7 @@
 import { englishAlternateForTrPath } from '@/lib/en-pages';
 import { arabicPages } from '@/lib/arabic-pages';
 import { abroadIntlPages } from '@/lib/abroad-intl-pages';
+import { globalIntlPages } from '@/lib/global-intl-pages';
 
 export type IntlLocale = 'de' | 'ru' | 'ar' | 'fa' | 'fr';
 export const intlLocales: readonly IntlLocale[] = ['ar', 'fa', 'ru', 'de', 'fr'];
@@ -407,6 +408,7 @@ export const intlPages: readonly IntlPage[] = [
   },
   ...arabicPages,
   ...abroadIntlPages,
+  ...globalIntlPages,
 ];
 
 export function getIntlPage(locale: IntlLocale, slug: string) {
